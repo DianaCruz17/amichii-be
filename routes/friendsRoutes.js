@@ -1,6 +1,11 @@
 import express from 'express';
 const router = express.Router();
-import { getAllFriends } from '../controllers/friendsController.js';
+import {
+  getAllFriends,
+  createNewFriend,
+} from '../controllers/friendsController.js';
 
 router.get('/', getAllFriends);
+router.post('/', createNewFriend);
+
 export { router as friendsRouter };
