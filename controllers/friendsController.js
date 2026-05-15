@@ -14,11 +14,11 @@ export const createNewFriend = async (req, res) => {
     friendname,
     fatherlastname,
     motherlastname,
-    birthday,
+    birthday, //datepicker
     phonenumber,
     horoscopesign,
-    hobbies,
-    socialnetworks,
+    hobbies, //multiselector
+    socialnetworks, //cocmplex object
   } = req.body;
 
   try {
@@ -33,9 +33,15 @@ export const createNewFriend = async (req, res) => {
       hobbies,
       socialnetworks,
     });
-    res.status(201).json(friends);
+    res.status(201).json({ message: 'New friend added!' });
   } catch (err) {
     console.error(err.message);
     res.status(500).json({ error: err.message });
   }
+};
+
+export const getFriendById = async (req, res) => {
+  const friend = await Friends.findByPk(req.params.id);
+
+  res.status(200).json(friend);
 };
