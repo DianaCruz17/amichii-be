@@ -18,7 +18,8 @@ export const createNewFriend = async (req, res) => {
     phonenumber,
     horoscopesign,
     hobbies, //multiselector
-    socialnetworks, //cocmplex object
+    socialnetworks,
+    lastcontact, //cocmplex object
   } = req.body;
 
   try {
@@ -44,4 +45,50 @@ export const getFriendById = async (req, res) => {
   const friend = await Friends.findByPk(req.params.id);
 
   res.status(200).json(friend);
+};
+
+export const editFriendById = async (req, res) => {
+  const { id } = req.params;
+  const {
+    bubblepic,
+    friendname,
+    fatherlastname,
+    motherlastname,
+    birthday, //datepicker
+    phonenumber,
+    horoscopesign,
+    hobbies, //multiselector
+    socialnetworks, //cocmplex object
+  } = req.body;
+
+  await Friends.update(
+    {
+      bubblepic,
+      friendname,
+      fatherlastname,
+      motherlastname,
+      birthday,
+      phonenumber,
+      horoscopesign,
+      hobbies,
+      socialnetworks,
+    },
+    {
+      where: {
+        id: id,
+      },
+    },
+  );
+
+  res.status(200).json({ message: 'Friend updated!' });
+};
+
+export const deleteFriend = async (req, res) => {
+  const { id } = req.params;
+  await Friends.destroy({
+    where: {
+      id: id,
+    },
+  });
+  res.status(200).json({ message: 'Friend deleted' });
 };

@@ -32,7 +32,11 @@ const Friends = sequelize.define(
     horoscopesign: { type: DataTypes.STRING(15) },
     hobbies: { type: DataTypes.JSONB },
     socialnetworks: { type: DataTypes.JSONB },
+    lastcontact: {
+      type: DataTypes.timestamps,
+    },
   },
+
   {
     tableName: 'friends',
     timestamps: false,
