@@ -19,7 +19,8 @@ export const createNewFriend = async (req, res) => {
     horoscopesign,
     hobbies, //multiselector
     socialnetworks,
-    lastcontact, //cocmplex object
+    lastcontact,
+    notes, //cocmplex object
   } = req.body;
 
   try {
@@ -33,6 +34,8 @@ export const createNewFriend = async (req, res) => {
       horoscopesign,
       hobbies,
       socialnetworks,
+      lastcontact,
+      notes,
     });
     res.status(201).json({ message: 'New friend added!' });
   } catch (err) {
@@ -52,19 +55,22 @@ export const editFriendById = async (req, res) => {
   const {
     bubblepic,
     friendname,
+    notes,
     fatherlastname,
     motherlastname,
     birthday, //datepicker
     phonenumber,
     horoscopesign,
     hobbies, //multiselector
-    socialnetworks, //cocmplex object
+    socialnetworks,
+    lastcontact, //cocmplex object
   } = req.body;
 
   await Friends.update(
     {
       bubblepic,
       friendname,
+      notes,
       fatherlastname,
       motherlastname,
       birthday,
@@ -72,7 +78,9 @@ export const editFriendById = async (req, res) => {
       horoscopesign,
       hobbies,
       socialnetworks,
+      lastcontact,
     },
+
     {
       where: {
         id: id,

@@ -33,8 +33,9 @@ const Friends = sequelize.define(
     hobbies: { type: DataTypes.JSONB },
     socialnetworks: { type: DataTypes.JSONB },
     lastcontact: {
-      type: DataTypes.timestamps,
+      type: DataTypes.DATE,
     },
+    notes: { type: DataTypes.STRING(500) },
   },
 
   {
